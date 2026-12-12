@@ -13,7 +13,7 @@ SELECT cst_id,
        TRIM(cst_lastname) AS cst_lastname,
        CASE WHEN cst_marital_status = 'S' THEN 'Single' WHEN cst_marital_status = 'M' THEN 'Married' ELSE 'n/a' END cst_marital_status,
        CASE WHEN cst_gndr = 'F' THEN 'Female' WHEN cst_gndr = 'M' THEN 'Male' ELSE 'n/a' END cst_gndr,
-       cst_create_date
+       CAST(cst_create_date AS DATE) cst_create_date
 FROM   (SELECT *,
                ROW_NUMBER() OVER (PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
         FROM   bronze.crm_cust_info
