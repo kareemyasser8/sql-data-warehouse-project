@@ -1,3 +1,7 @@
+PRINT '>> Truncating Table: silver.erp_loc_a101';
+TRUNCATE TABLE silver.erp_loc_a101;
+
+PRINT '>> Inserting Data Into: silver.erp_loc_a101';
 INSERT INTO silver.erp_loc_a101(
     cid,
     cntry
